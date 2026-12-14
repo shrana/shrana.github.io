@@ -325,6 +325,144 @@ h_1 \approx h_2
 
 </section>
 
+<section id="blade-design">
+  <h2>Blade Design Project</h2>
+
+<h3>Small Wind Turbine Blade Design and Wind Tunnel Testing (MAE 4272)</h3>
+
+<p>
+  For the final project in MAE 4272 (Fluids and Heat Transfer Lab), my team of three designed,
+  3D printed, and tested a small wind turbine blade. Three copies of our blade were mounted on a
+  hub and run in the class wind tunnel, and the goal was to get as much mechanical power out of
+  the rotor as possible while staying inside a set of size and speed limits.
+</p>
+
+<div class="callout">
+  <p><strong>Team:</strong> Shreya Anand, Usanbolor Amartuvshin, Apurva Hanwadikar</p>
+  <p><strong>Constraints:</strong> 6 in maximum blade span, 1 in hub radius, fixed rotor speed below 2,000 RPM, site wind following a Weibull distribution (k = 5, c = 5 m/s)</p>
+  <p><strong>Result:</strong> 0.333 W peak at the 4.5 m/s design wind speed, 0.494 W and C<sub>P</sub> = 0.065 maximum across all runs, no structural failure</p>
+</div>
+
+<h3>1) Project overview</h3>
+<p>
+  We were asked to design a blade that maximizes power for a site where the wind speed varies.
+  The most likely wind speed from the Weibull distribution was about 4.8 m/s, so we picked a design
+  wind speed of 4.5 m/s and a tip-speed ratio of 6, which is typical for three-bladed turbines.
+  With a 7 in total rotor radius, that set our operating speed at about 1,450 RPM, comfortably
+  under the 2,000 RPM limit.
+</p>
+
+<div class="eq">
+\[
+\lambda = \frac{\Omega R}{U}
+\]
+</div>
+
+<h3>2) Design process</h3>
+<p>
+  We chose the NACA 4412 airfoil because a cambered airfoil makes lift even at zero angle of
+  attack and we already had lab data on it. Using airfoil data at a Reynolds number of 50,000, the
+  lift-to-drag ratio peaked at about 33.5 near 10&deg;, so we designed every section of the blade to
+  sit at a 10&deg; angle of attack. Since the local blade speed grows with radius, we split the blade
+  into 19 cross sections and twisted each one so it would keep that 10&deg; angle at our design
+  conditions. We used the full 6 in span to get the most swept area, and tapered the chord toward
+  the tip to cut down on mass and bending loads.
+</p>
+<p>
+  We then checked the structure in MATLAB by integrating the lift and drag forces along the blade
+  to get bending moment, bending stress, and torque. The maximum bending stress was far below the
+  90 MPa flexural strength of the resin, and the torque gave a factor of safety of 12.8.
+</p>
+
+<figure class="figure">
+  <img src="images/blade-cad.png" alt="CAD model of the twisted and tapered turbine blade" style="display: block; width: 100%; max-width: 300px; margin: 0 auto;">
+  <figcaption>
+    Final CAD model of our blade, showing the twist from root to tip and the tapered chord.
+  </figcaption>
+</figure>
+
+<h3>3) Testing summary</h3>
+<p>
+  We tested the rotor at wind speeds of about 4.0, 4.5, and 5.0 m/s, with two runs at each speed to
+  check repeatability. For each run we slowly raised the brake current from zero until the rotor
+  stalled, recording torque and rotor speed along the way. From that data we calculated shaft
+  power, the power coefficient, and the tip-speed ratio, and we used the Weibull distribution to
+  estimate the expected power at different fixed operating speeds.
+</p>
+
+<div class="eq">
+\[
+P = \tau\Omega, \qquad C_P = \frac{\tau\Omega}{\tfrac{1}{2}\rho A U^3}
+\]
+</div>
+
+<figure class="figure">
+  <img src="images/blade-power.png" alt="Shaft power vs rotor speed at three wind speeds" style="display: block; width: 100%;">
+  <figcaption>
+    Shaft power vs. rotor speed at each wind speed. Diamonds mark the peak of each curve fit, and the pink line is our 1,450 RPM design point.
+  </figcaption>
+</figure>
+
+<figure class="figure">
+  <img src="images/blade-cp.png" alt="Power coefficient vs tip-speed ratio at three wind speeds" style="display: block; width: 100%;">
+  <figcaption>
+    Power coefficient vs. tip-speed ratio. The curves stay fairly flat between a tip-speed ratio of about 5.5 and 7.
+  </figcaption>
+</figure>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>Wind speed</th>
+      <th>Peak shaft power</th>
+      <th>Rotor speed at peak</th>
+      <th>C<sub>P</sub> at peak</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4.0 m/s</td>
+      <td>0.234 W</td>
+      <td>1,416 RPM</td>
+      <td>0.059</td>
+    </tr>
+    <tr>
+      <td>4.5 m/s</td>
+      <td>0.333 W</td>
+      <td>1,545 RPM</td>
+      <td>0.061</td>
+    </tr>
+    <tr>
+      <td>5.0 m/s</td>
+      <td>0.494 W</td>
+      <td>1,857 RPM</td>
+      <td>0.064</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>4) Results and takeaways</h3>
+<p>
+  At the 4.5 m/s design wind speed, power peaked at 1,545 RPM, only about 6% off our predicted
+  1,450 RPM, and at 1,450 RPM the rotor was still within 1% of that peak. The blades never failed,
+  even when freewheeling at almost 2,900 RPM. The weak spot was efficiency. Our measured torque was
+  15 to 23 times lower than predicted, mostly because our model left out induction factors, so the
+  real angle of attack was likely below 10&deg;. The rotor also stalled below a tip-speed ratio of
+  about 5.5. Our Weibull analysis showed that just running the same blades near 2,000 RPM instead
+  of 1,450 RPM would raise the expected power by about 2.8 times, which taught us to design for the
+  whole wind distribution instead of a single wind speed.
+</p>
+
+<h3>5) My contribution</h3>
+<p>
+  Our team worked on most of the project together, from choosing the airfoil and operating point
+  to the CAD and structural checks. I led most of the data analysis, which included processing the
+  wind tunnel measurements into shaft power, power coefficient, and tip-speed ratio, making the
+  performance plots, and comparing the results to our design predictions.
+</p>
+
+</section>
+
 <section id="ralph-lab">
     <h2>Ralph Lab</h2>
     <p>Here are some of the electrodes I designed from scratch that I have been doing research on this semester to turn into physical chips. These involved stacking hBN with a variety of other materials and then placing the electrode using the SEM in Cornell's CNF.</p>
