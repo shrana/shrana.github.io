@@ -40,7 +40,55 @@
 						<!-- Example in elements.html -->
 <section id="hyperloop">
     <h2>Hyperloop Braking System</h2>
-    <p>Here is the braking system I newly conceptualized for Cornell Hyperloop as braking lead. I helped make the CAD with my subteam members, leading design efforts and problem-solving techniques for our new design.</p>
+    <p>As Braking and Integration Lead for Cornell Hyperloop, I led the redesign of our pod's frictional braking system. Hyperloop pods travel through a near-vacuum tube, and our brakes have two parts: a magnetic system and a frictional system. The frictional system is the primary, fail-safe brake, and it was my focus.</p>
+
+<div class="callout">
+  <p><strong>Role:</strong> Braking and Integration Lead, Cornell Hyperloop</p>
+  <p><strong>Constraints:</strong> under $800, brake weight under 15 kg, ~1,250 N braking force for a ~100 kg pod, pneumatics fit in a 1.5 ft x 2 ft space</p>
+  <p><strong>Tools:</strong> Ansys, mill and lathe, Arduino, 3D printing, flywheel test rig</p>
+</div>
+
+<h3>The problem</h3>
+<p>The brake our team had used from 2019 to 2025 had a lot of issues. It didn't clamp with enough force, parts were fastened poorly or broke during assembly, tolerances weren't accounted for, and the pneumatic system leaked. It also had 48 manufactured parts, which made it hard to build and even harder to fix. I wanted a design with fewer parts that was easy to manufacture, cheaper, stronger, and simple to replace later on.</p>
+
+<h3>The new design</h3>
+<p>The new brake uses a single-acting pneumatic actuator to press the brake pads together, with springs that reset the brake when the actuator retracts. Everything is held together with screws and bolts so parts can be swapped out easily. I ran Ansys simulations on the C-bracket with the actuator extended and retracted. A 0.25 in bracket only reached a factor of safety of 1.75 under idealized friction, so we moved to a 0.375 in bracket, which reached 2.01 with negligible deformation. My hand calculations showed the brake making about 1,355 N, 8% more than the 1,250 N we needed, enough to stop the pod in about 0.92 m.</p>
+
+<table class="data">
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th>Old design</th>
+      <th>New design</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Manufactured parts</td>
+      <td>48</td>
+      <td>6</td>
+    </tr>
+    <tr>
+      <td>Cost</td>
+      <td>$800</td>
+      <td>~$550 (30% less)</td>
+    </tr>
+    <tr>
+      <td>Weight</td>
+      <td>15 kg</td>
+      <td>12 kg (20% less)</td>
+    </tr>
+    <tr>
+      <td>Braking efficiency</td>
+      <td>Baseline</td>
+      <td>~50% higher (theoretical)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Challenges and next steps</h3>
+<p>The hardest part was convincing the team to pivot away from a design we had used for years, which took a lot of planning. We also had to adjust the C-bracket for manufacturing, work out how to mount it to the chassis, and find an actuator and springs that were strong enough while still fitting our size and budget limits. I machined parts on the mill and lathe, wired and coded an Arduino to control the electric ball valve, and 3D printed an enclosure for the pneumatics. Next, we'll finish the pneumatic assembly, test the brake on a flywheel at pod speed for leaks, heating, and pad wear, and then run full pod tests before next year's competition. The biggest thing I took away was that simplicity saves you everywhere, and that a tight budget can actually push you to be more creative.</p>
+
 	<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start;">
     <div class="image-container" style="flex: 1 1 220px; max-width: 320px; text-align: center;">
         <img src="images/hyperloop-brake-photo.jpg" alt="Assembled Hyperloop brake module" style="width: 100%;">
